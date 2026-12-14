@@ -12,8 +12,6 @@
   <a href="https://papermorph.diamonddoge.org/">打开在线书架 →</a>
   ·
   <a href=".agents/plugins/papermorph/skills/papermorph/SKILL.md">阅读 Skill 文档 →</a>
-  ·
-  <a href="https://papermorph.diamonddoge.org/work/">与我们合作</a>
 </p>
 
 <p align="center">
@@ -107,9 +105,6 @@ cd Papermorph-Antigravity
 - **使用全新原创例题的互动课程。** 原教材仅决定教学内容、顺序与难度；本 Skill 将全新编写例题与练习题，并通过代码计算校验答案，确保不照搬原书任何文字或题目。
 - **重制《初等物理》**，把新版本引擎与制作流程积累的能力全部应用进去。
 
-## 与我们合作
-
-在线书架展示了一系列标杆形态：适用于数学课、语言课、儿童绘本或纪录片的不同表现形式，且同一素材可以衍生多种形态（如《阿波罗 13 号》同时做成了影片、短视频、探索航线与滚动故事）。面向出版社、学校与内容工作室，我们可以围绕你的自有书目与视觉风格定制整套生产管线。详情请见[合作页面](https://papermorph.diamonddoge.org/work/)，或发邮件至 [a972848363@gmail.com](mailto:a972848363@gmail.com) 说明你的选题、目标读者与预期体量。
 
 ## 常见问题
 

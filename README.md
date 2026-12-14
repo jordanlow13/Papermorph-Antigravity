@@ -12,8 +12,6 @@
   <a href="https://papermorph.diamonddoge.org/">Open the live bookshelf →</a>
   ·
   <a href=".agents/plugins/papermorph/skills/papermorph/SKILL.md">Read the Skill →</a>
-  ·
-  <a href="https://papermorph.diamonddoge.org/work/">Work with us</a>
 </p>
 
 <p align="center">
@@ -107,9 +105,6 @@ The first roadmap is done: maths books, science books, picture books, a model of
 - **Lessons with their own examples.** The textbook sets what is taught, in what order and how hard; the Skill writes new worked examples and exercises, with answers computed in code, so nothing is copied from the book.
 - **Elementary Physics, remade** with what the newer books can do.
 
-## Working with us
-
-The shelf is a set of examples: the shapes that suit a maths book, a language course, a picture book or a documentary, and one source can take several of them (*Apollo 13* is a film, three shorts, an explorable path and a scroll story). For publishers, schools and studios we build the pipeline around your own titles and your own style. See [the work page](https://papermorph.diamonddoge.org/work/), or write to [a972848363@gmail.com](mailto:a972848363@gmail.com) with what the titles are, who they are for, and how many you have in mind.
 
 ## FAQ
 
