@@ -16,6 +16,10 @@
   <a href="https://papermorph.diamonddoge.org/work/">Work with us</a>
 </p>
 
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
 Everything is a static web page: no server, no database, no account. A book is a folder you can host anywhere.
 
 ## On the shelf

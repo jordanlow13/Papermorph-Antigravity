@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PLUGIN = ROOT / '.agents/plugins/papermorph'
 SKILL = PLUGIN / 'skills/papermorph'
 DOCS = [SKILL / 'SKILL.md', *sorted((SKILL / 'references').rglob('*.md'))]
-REPO_DOCS = [p for p in (ROOT / 'README.md', ROOT / 'AGENTS.md', ROOT / 'CONTRIBUTING.md', ROOT / 'SECURITY.md',
+REPO_DOCS = [p for p in (ROOT / 'README.md', ROOT / 'README.zh-CN.md', ROOT / 'AGENTS.md', ROOT / 'CONTRIBUTING.md', ROOT / 'SECURITY.md',
                          PLUGIN / 'rules/AGENTS.md', ROOT / 'engine/vendor/mathjax/README.md') if p.exists()]
 problems = []
 
