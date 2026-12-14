@@ -1,0 +1,18 @@
+{
+  "name": "papermorph",
+  "displayName": "Papermorph",
+  "version": "1.0.0",
+  "description": "Turn textbook PDFs, stories, or arguments into narrated, animated, interactive static web books—lessons, paper-puppet picture books, documentaries, upright shorts, scroll stories, and explorable maps.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Turn a textbook PDF into an animated, narrated interactive web lesson chapter",
+    "Turn this story or fairy tale into a paper-puppet animated picture book",
+    "Make a narrated documentary or upright short from an idea or article"
+  ],
+  "author": {
+    "name": "Papermorph",
+    "url": "https://papermorph.diamonddoge.org/"
+  },
+  "homepage": "https://papermorph.diamonddoge.org/",
+  "repository": "https://github.com/jordanlow13/Papermorph-Antigravity"
+}

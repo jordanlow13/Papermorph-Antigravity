@@ -15,13 +15,15 @@
 
 Prints each problem with its file and exits 1 if there are any.
 """
-import re, sys
+import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILL = ROOT / '.claude/skills/papermorph'
+PLUGIN = ROOT / '.agents/plugins/papermorph'
+SKILL = PLUGIN / 'skills/papermorph'
 DOCS = [SKILL / 'SKILL.md', *sorted((SKILL / 'references').rglob('*.md'))]
-REPO_DOCS = [p for p in (ROOT / 'README.md', ROOT / 'AGENTS.md', ROOT / 'engine/vendor/mathjax/README.md') if p.exists()]
+REPO_DOCS = [p for p in (ROOT / 'README.md', ROOT / 'AGENTS.md', ROOT / 'CONTRIBUTING.md', ROOT / 'SECURITY.md',
+                         PLUGIN / 'rules/AGENTS.md', ROOT / 'engine/vendor/mathjax/README.md') if p.exists()]
 problems = []
 
 
@@ -122,6 +124,40 @@ def versions():
                 say(f, f'names {v}, but engine.py\'s DEFAULT is {m[1]}')
 
 
+def plugin():
+    manifest_path = PLUGIN / 'plugin.json'
+    if not manifest_path.exists():
+        return say(manifest_path, 'missing plugin.json')
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    except json.JSONDecodeError as e:
+        return say(manifest_path, f'invalid JSON: {e}')
+    allowed = {'name', 'displayName', 'version', 'description', 'logo', 'suggestedPrompts', 'author', 'homepage', 'repository', 'disabled'}
+    extra = sorted(set(manifest) - allowed)
+    if extra:
+        say(manifest_path, f'unknown top-level fields: {", ".join(extra)}')
+    if not manifest.get('name'):
+        say(manifest_path, 'missing name')
+    logo = manifest.get('logo')
+    if logo and not (PLUGIN / logo).exists():
+        say(manifest_path, f'missing logo file: {logo}')
+    if not (PLUGIN / 'rules/AGENTS.md').exists():
+        say(PLUGIN / 'rules/AGENTS.md', 'missing rules/AGENTS.md')
+    agents = sorted((PLUGIN / 'agents').glob('*.md')) if (PLUGIN / 'agents').is_dir() else []
+    if not agents:
+        say(PLUGIN, 'no agent definitions in agents/*.md')
+    for agent in agents:
+        text = agent.read_text(encoding='utf-8')
+        m = re.match(r'---\r?\n(.*?)\r?\n---\r?\n', text, flags=re.S)
+        if not m:
+            say(agent, 'missing YAML frontmatter')
+            continue
+        fm = m.group(1)
+        for field in ('name', 'description', 'subagent', 'tools'):
+            if not re.search(rf'^{field}:', fm, flags=re.M):
+                say(agent, f'missing frontmatter field: {field}')
+
+
 def selftest():
     assert slug('Performance (Firefox)') == 'performance-firefox'
     assert slug('Cover and contents (`index.html`)') == 'cover-and-contents-indexhtml'
@@ -131,6 +167,6 @@ def selftest():
 
 if __name__ == '__main__':
     selftest()
-    links(); routing(); drift(); versions()
+    plugin(); links(); routing(); drift(); versions()
     print('\n'.join(problems) or 'ok', f'\n{len(problems)} problems in {len(DOCS) + len(REPO_DOCS)} docs')
     sys.exit(1 if problems else 0)

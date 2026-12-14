@@ -1,5 +1,5 @@
 """ch09.py: the clay pictures of Elementary Physics chapter 1, "Motion", clay edition (site/physics-clay/ch09), made with
-the Skill's clay kit (.claude/skills/papermorph/scripts/claykit.py, clayprops.py; the method: references/core/clay.md).
+the Skill's clay kit (.agents/plugins/papermorph/skills/papermorph/scripts/claykit.py, clayprops.py; the method: references/core/clay.md).
 
     blender --background --factory-startup --python-exit-code 1 --python site/physics-clay/make/ch09.py -- --set road \
         [--only truck,car] [--engine cycles] [--device auto|OPTIX|CUDA|METAL|CPU] [--samples 64] [--scale 100] [--fstop 0.2] [--draft]
@@ -29,7 +29,7 @@ import numpy as np
 from mathutils import noise
 from mathutils import Vector
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, '.claude', 'skills', 'papermorph', 'scripts'))   # the Skill's clay kit
+sys.path.insert(0, os.path.join(ROOT, '.agents', 'plugins', 'papermorph', 'skills', 'papermorph', 'scripts'))   # the Skill's clay kit
 import claykit as K
 import clayprops as Props
 from claykit import clay, box, ball, roll, slab, part, empty, copy, group, shot, lathe_mesh, rbox_mesh, moved, ribbon, rect_of, union, turn_frames, want

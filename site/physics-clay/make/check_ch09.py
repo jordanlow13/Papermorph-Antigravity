@@ -1,6 +1,6 @@
 """check_ch09.py: the clay picture and the live numbers of chapter 1 agree, at any moment however it is reached.
 
-    python3 .claude/skills/papermorph/scripts/serve.py 8831 site &
+    python3 .agents/plugins/papermorph/skills/papermorph/scripts/serve.py 8831 site &
     uv run --with playwright site/physics-clay/make/check_ch09.py [--url http://localhost:8831/physics-clay/ch09/] [--browser firefox|webkit]
 
 First the Skill's check_clay.py checks: every file the page asks for is there, every clay picture in img/clay/clay.js
@@ -25,7 +25,7 @@ does); both must give the same picture.
 """
 import argparse, asyncio, math, os, re, sys
 from playwright.async_api import async_playwright
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '.claude', 'skills', 'papermorph', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '.agents', 'plugins', 'papermorph', 'skills', 'papermorph', 'scripts'))
 import check_clay
 from browsers import answers, exe, firefox
 

@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        We don't make books on request. To make your own, see the [Skill](https://github.com/DozenTwelve/Papermorph/blob/main/.claude/skills/papermorph/SKILL.md).
+        We don't make books on request. To make your own, see the [Skill](https://github.com/jordanlow13/Papermorph-Antigravity/blob/main/.agents/plugins/papermorph/skills/papermorph/SKILL.md).
   - type: textarea
     id: idea
     attributes:

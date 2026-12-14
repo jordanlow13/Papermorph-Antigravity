@@ -8,7 +8,7 @@
 // - dateChip()'s ground covers a long letter-spaced topic (Apollo 13: '17 April · South Pacific' ran off it).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
-const KIT = path.join(__dirname, '../../.claude/skills/papermorph/assets/templates/documentary/lib/film.js');
+const KIT = path.join(__dirname, '../../.agents/plugins/papermorph/skills/papermorph/assets/templates/documentary/lib/film.js');
 
 function load() {
   const warns = [], errors = [], tweens = [], rects = [], groups = [];

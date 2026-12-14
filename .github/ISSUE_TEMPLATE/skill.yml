@@ -23,14 +23,14 @@ body:
     id: where
     attributes:
       label: Which doc or script
-      description: The file in `.claude/skills/papermorph/`, if you know it.
-      placeholder: references/films/films.md, scripts/tts.py, …
+      description: The file in `.agents/plugins/papermorph/`, if you know it.
+      placeholder: skills/papermorph/references/films/films.md, skills/papermorph/scripts/tts.py, …
   - type: input
     id: models
     attributes:
       label: Models used
-      description: The agent and the model for each step you know of.
-      placeholder: Claude Code with Opus 5.5; Sonnet 5.5 for scenes
+      description: The agent and the model tier for each step you know of.
+      placeholder: Antigravity with pro for picture/director; flash for scenes/review
     validations:
       required: true
   - type: textarea

@@ -30,8 +30,8 @@ give the same picture, and `check_ch09.py` measures it.
 
 ## Render
 
-The scene imports the Skill's clay kit (`.claude/skills/papermorph/scripts/claykit.py`, `clayprops.py`); the method,
-its arguments and what each refusal means are in `.claude/skills/papermorph/references/core/clay.md`.
+The scene imports the Skill's clay kit (`.agents/plugins/papermorph/skills/papermorph/scripts/claykit.py`, `clayprops.py`); the method,
+its arguments and what each refusal means are in `.agents/plugins/papermorph/skills/papermorph/references/core/clay.md`.
 
 ```
 blender --background --factory-startup --python-exit-code 1 --python site/physics-clay/make/ch09.py -- \

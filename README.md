@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://papermorph.diamonddoge.org/">Open the live bookshelf →</a>
   ·
-  <a href=".claude/skills/papermorph/SKILL.md">Read the Skill →</a>
+  <a href=".agents/plugins/papermorph/skills/papermorph/SKILL.md">Read the Skill →</a>
   ·
   <a href="https://papermorph.diamonddoge.org/work/">Work with us</a>
 </p>
@@ -76,25 +76,24 @@ A film can stop and hand the reader the next move, a map can be walked a year at
 
 ## Get started
 
-Install the Skill in your project, for Claude Code or OpenCode:
+Papermorph ships as an Antigravity workspace plugin in [`.agents/plugins/papermorph/`](.agents/plugins/papermorph/plugin.json), bundling the `papermorph` skill, always-on rules (`rules/AGENTS.md`), and three subagents (`papermorph-builder`, `papermorph-checker`, `papermorph-director`):
 
 ```bash
-npx skills add DozenTwelve/Papermorph --skill papermorph --agent claude-code   # or --agent opencode
+git clone https://github.com/jordanlow13/Papermorph-Antigravity.git
+cd Papermorph-Antigravity
 ```
 
-Then type `/papermorph`. It finds the PDF in your project (or asks for your story), tells you what kind of book it is, suggests a chapter to try first and how much animation it needs, and offers a recommended option at every step. Your choices are saved in `style.json`, so every later chapter is made to the same style.
-
-In OpenCode, a clone of this repository already has the command (`.opencode/commands/papermorph.md`) and the Skill; with a global install, copy that file to `~/.config/opencode/commands/`.
+Open the cloned folder in Antigravity to load the workspace plugin automatically, or copy `.agents/plugins/papermorph/` into another project's `.agents/plugins/` (or `~/.gemini/config/plugins/` on Unix / `%USERPROFILE%\.gemini\config\plugins\` on Windows). Then ask Papermorph to make a book or chapter—it finds the PDF in your project (or asks for your story), tells you what kind of book it is, suggests a chapter to try first and how much animation it needs, and offers a recommended option via `ask_question` at every step. Your choices are saved in `style.json`, so every later chapter is made to the same style.
 
 You need [uv](https://docs.astral.sh/uv/), ffmpeg, and Playwright's browsers (`uv run --with playwright playwright install chromium firefox`). Narration uses Edge TTS (online) or Kokoro (local), free. A few steps are paid, optional and need an API key: acted ElevenLabs voices for picture books and documentaries, clips made from a still ([OpenRouter](https://openrouter.ai/)), and painted sets for picture books (OpenRouter or OpenAI). The newest picture books cost under $0.45 each in voices.
 
 ## How it works
 
-A book is planned before it is drawn: chapters or scenes, then a script, then a storyboard. The narration is voiced and every word gets a time, and the picture is animated to those times. The model then watches its own output (contact sheets, overlap and blank-frame checks, end-to-end tests, a director's review against approved books) and fixes what it sees. Large chapters are made by a team of subagents, each step on the model you choose ([core/team.md](.claude/skills/papermorph/references/core/team.md)). The books on the shelf were made with Opus 5.5, GPT-6.1-Sol and Sonnet 5.5; an illustrated physics chapter costs about $10–18 of model usage.
+A book is planned before it is drawn: chapters or scenes, then a script, then a storyboard. The narration is voiced and every word gets a time, and the picture is animated to those times. The model then watches its own output (contact sheets, overlap and blank-frame checks, end-to-end tests, a director's review against approved books) and fixes what it sees. Large chapters are made by a team of subagents, each step on the model tier you choose (`pro`, `inherit`, `flash`, `flash_lite`; [core/team.md](.agents/plugins/papermorph/skills/papermorph/references/core/team.md)). The books on the shelf were made with Opus 5.5, GPT-6.1-Sol and Sonnet 5.5; an illustrated physics chapter costs about $10–18 of model usage.
 
 Every book plays in the same player: pause anywhere, step back and forth, speed, captions, keyboard shortcuts, and progress saved per book, with the interface in English, Russian, Chinese, Japanese or Arabic (right to left). The player lives in [`engine/`](engine) and every book keeps its own copy, so a book never breaks when the engine changes; `scripts/engine.py site` updates them from the latest release (`--from you/your-fork@main` from your own).
 
-Any chapter or episode also renders to a 1080p MP4 with an `.srt`, frame by frame from the lesson clock (`scripts/export.py`), and a book can be packaged for an LMS as SCORM (`scripts/scorm.py`, [courses.md](.claude/skills/papermorph/references/lessons/courses.md)).
+Any chapter or episode also renders to a 1080p MP4 with an `.srt`, frame by frame from the lesson clock (`scripts/export.py`), and a book can be packaged for an LMS as SCORM (`scripts/scorm.py`, [courses.md](.agents/plugins/papermorph/skills/papermorph/references/lessons/courses.md)).
 
 ## Roadmap
 
@@ -121,10 +120,12 @@ Fixes to the Skill and the player are welcome. Please don't open pull requests t
 To try the examples locally:
 
 ```bash
-git clone --depth 1 https://github.com/DozenTwelve/Papermorph.git
-cd Papermorph
-python3 .claude/skills/papermorph/scripts/serve.py 8765 site   # then open http://localhost:8765/
+git clone --depth 1 https://github.com/jordanlow13/Papermorph-Antigravity.git
+cd Papermorph-Antigravity
+python3 .agents/plugins/papermorph/skills/papermorph/scripts/serve.py 8765 site   # then open http://localhost:8765/
 ```
+
+On Windows PowerShell, use `python .agents\plugins\papermorph\skills\papermorph\scripts\serve.py 8765 site`.
 
 ## License
 

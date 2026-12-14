@@ -1,7 +1,7 @@
 """Regression checks for the seven clay audit defects; no Blender or production writes.
 
     uv run --with numpy python3 site/physics-clay/make/check_build.py
-    uv run --with playwright python3 .claude/skills/papermorph/scripts/check_clay.py --selftest
+    uv run --with playwright python3 .agents/plugins/papermorph/skills/papermorph/scripts/check_clay.py --selftest
 
 The second command covers missing/undecodable images (#4) in a real browser.
 """
@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / '.claude/skills/papermorph/scripts'))
+sys.path.insert(0, str(ROOT / '.agents/plugins/papermorph/skills/papermorph/scripts'))
 import claykit as K
 
 
@@ -21,7 +21,7 @@ def refuse(message):
 
 class BuildChecks(unittest.TestCase):
     def test_mock_is_draft_and_selects_only_mock(self):
-        tree = ast.parse(Path(__file__).with_name('ch09.py').read_text())
+        tree = ast.parse(Path(__file__).with_name('ch09.py').read_text(encoding='utf-8'))
         constants = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
                      and isinstance(n.targets[0], ast.Name) and n.targets[0].id in ('ASSETS', 'MOCK_SET')}
         start = next(i for i, n in enumerate(tree.body) if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id == 'a')

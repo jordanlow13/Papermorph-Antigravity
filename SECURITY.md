@@ -22,11 +22,11 @@ The `main` branch and the live site. Fixes go there; older copies of a book or t
 
 In scope:
 
-- the Skill's scripts (`.claude/skills/papermorph/scripts/`) and kits, for example a script that runs or writes something it shouldn't, or leaks an API key;
+- the Skill's scripts (`.agents/plugins/papermorph/skills/papermorph/scripts/`) and kits, for example a script that runs or writes something it shouldn't, or leaks an API key;
 - the player and drawing engine (`engine/`);
 - the published books (`site/`), for example script injection through a page or a link.
 
 Out of scope:
 
-- the third-party model, voice and image APIs the Skill calls (OpenRouter, OpenAI, ElevenLabs, Edge TTS and others), and the agent that runs the Skill (Claude Code, OpenCode): report those to their providers;
+- the third-party model, voice and image APIs the Skill calls (OpenRouter, OpenAI, ElevenLabs, Edge TTS and others), and the agent host that runs the Plugin (Antigravity, Claude Code, OpenCode): report those to their providers;
 - books other people made with the Skill and host themselves.
